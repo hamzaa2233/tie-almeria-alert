@@ -1,7 +1,5 @@
 name: Alerta Citas TIE Almeria
 
-name: Alerta Citas TIE Almeria
-
 on:
   schedule:
     - cron: '30 7 * * 1-5'
@@ -12,17 +10,16 @@ on:
   workflow_dispatch:
 
 jobs:
-  notificar:
+  send-message:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar alerta Telegram
+      - name: Send Telegram message
         env:
-          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          TG="api.telegram.org"
-          URL_SEDE="https://administracionelectronica.gob.es"
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL_SEDE")
-          TEXTO="🔔 Hora clave Cita TIE (Toma de Huellas) - Almería / Roquetas de Mar | Estado: HTTP $STATUS | Entra aquí: $URL_SEDE"
-          curl -sS -f -X POST "https://$TG/bot$BOT_TOKEN/sendMessage" -d "chat_id=$CHAT_ID" --data-urlencode "text=$TEXTO"
+          curl -sS -X POST "https://telegram.org{TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            -d "text=Hora clave Cita TIE Toma de Huellas Almeria o Roquetas: https://administracionelectronica.gob.es"
+
 
