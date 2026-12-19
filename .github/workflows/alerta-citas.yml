@@ -1,5 +1,7 @@
 name: Alerta Citas TIE Almeria
 
+name: Alerta Citas TIE Almeria
+
 on:
   schedule:
     # De lunes a viernes en las horas clave de liberacion (hora de Espana)
@@ -7,7 +9,7 @@ on:
     - cron: '0 8 * * 1-5'    # 09:00 (invierno) / 10:00 (verano)
     - cron: '30 8 * * 1-5'   # 09:30 (invierno) / 10:30 (verano)
     - cron: '0 9 * * 1-5'    # 10:00 (invierno) / 11:00 (verano)
-    - cron: '0 13 * * 1-5'   # 14:00 (invierno) / 15:00 (verano - reposicion mediodia)
+    - cron: '0 13 * * 1-5'   # 14:00 (invierno) / 15:00 (verano - mediodia)
   workflow_dispatch:
 
 jobs:
@@ -19,9 +21,10 @@ jobs:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          TG_HOST="api.telegram.org"
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://administracionelectronica.gob.es")
           MENSAJE="🔔 *Hora clave Cita TIE (Toma de Huellas)*%0A📍 Oficinas: Almería Capital / Roquetas de Mar%0A🌐 Estado web: HTTP ${STATUS}%0A👉 Entra directo aquí: https://administracionelectronica.gob.es"
-          curl -sS -X POST "https://telegram.org{BOT_TOKEN}/sendMessage" \
+          curl -sS -f -X POST "https://${TG_HOST}/bot${BOT_TOKEN}/sendMessage" \
             -d "chat_id=${CHAT_ID}" \
             -d "parse_mode=Markdown" \
             -d "text=${MENSAJE}"
