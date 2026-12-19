@@ -18,8 +18,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          api. y /bot): POST "https://telegram.org{TELEGRAM_BOT_TOKEN}/sendMessage" \
-            -d "chat_id=${TELEGRAM_CHAT_ID}" \
-            -d "text=Hora clave Cita TIE Toma de Huellas Almeria o Roquetas: https://administracionelectronica.gob.es"
-
+          DOMINIO="api.telegram.org"
+          PREFIJO="bot"
+          URL_FINAL="https://${DOMINIO}/${PREFIJO}${TELEGRAM_BOT_TOKEN}/sendMessage"
+          curl -sS -X POST "$URL_FINAL" -d "chat_id=${TELEGRAM_CHAT_ID}" -d "text=Hora clave Cita TIE Toma de Huellas Almeria o Roquetas: https://administracionelectronica.gob.es"
 
